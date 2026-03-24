@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Route Finder - Algorithm Comparison</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Smart Route Finder</h1>
+            <p class="subtitle">Pathfinding Algorithm Comparison & Visualization</p>
+        </header>
+
+        <main>
+            <!-- Graph Visualization Canvas -->
+            <div class="canvas-wrapper">
+                <canvas id="graphCanvas"></canvas>
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #3B82F6;"></div>
+                        <span>Unvisited</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #FBBF24;"></div>
+                        <span>Visited</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #EF4444;"></div>
+                        <span>Currently Exploring</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #10B981;"></div>
+                        <span>Final Path</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls Section -->
+            <div class="controls-section">
+                <div class="control-group">
+                    <label for="sourceNode">Source Node:</label>
+                    <select id="sourceNode">
+                        <option value="A">Node A</option>
+                        <option value="B">Node B</option>
+                        <option value="C">Node C</option>
+                        <option value="D">Node D</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="destNode">Destination Node:</label>
+                    <select id="destNode">
+                        <option value="A">Node A</option>
+                        <option value="B">Node B</option>
+                        <option value="C">Node C</option>
+                        <option value="D" selected>Node D</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Algorithm Selection -->
+            <div class="algorithm-buttons">
+                <button class="algo-btn" id="dijkstraBtn">Run Dijkstra</button>
+                <button class="algo-btn" id="bfsBtn">Run BFS</button>
+                <button class="algo-btn" id="dfsBtn">Run DFS</button>
+                <button class="algo-btn compare-all" id="compareBtn">Compare All</button>
+                <button class="algo-btn reset" id="resetBtn">Reset</button>
+            </div>
+
+            <!-- Results Display -->
+            <div class="results-container">
+                <div class="result-panel" id="resultPanel">
+                    <div class="result-content">
+                        <p>Select an algorithm or compare all to see results.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="comparison-table-wrapper">
+                <table class="comparison-table" id="comparisonTable" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>Algorithm</th>
+                            <th>Path</th>
+                            <th>Distance</th>
+                            <th>Nodes Visited</th>
+                            <th>Steps</th>
+                        </tr>
+                    </thead>
+                    <tbody id="comparisonBody">
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <footer>
+            <p>Built for academic AI/search algorithm visualization</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
